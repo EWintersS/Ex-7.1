@@ -1,0 +1,11 @@
+const express = require("express");
+const cors = require("cors");
+const logger = require("./logger");
+const auth = require("./auth");
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(logger);
+app.get("/", (req, res) => res.json({ message: "Public Home Data" }));
+app.get("/dashboard", auth, (req, res) => res.json({ page: "Dashboard", user: "React User" }));
+app.listen(5000, () => console.log("Server running on port 5000"));
